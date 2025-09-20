@@ -1,0 +1,3 @@
+/Users/massimo/GitHub/csnakepp/build/CMakeFiles/csnake.dir
+/Users/massimo/GitHub/csnakepp/build/CMakeFiles/edit_cache.dir
+/Users/massimo/GitHub/csnakepp/build/CMakeFiles/rebuild_cache.dir
