@@ -11,35 +11,38 @@ public:
 
     void init();                 // resetta lo stato iniziale
     void update();               // aggiorna logica snake + cibi
-    void render() const;         // (stub, o delega a Render)
     bool isOver() const { return quit; }
 
     // Getters per il rendering
     Snake& getSnake() { return snake; }
+    std::vector<std::unique_ptr<Food>>& getFoods() { return foods; }
     const Snake& getSnake() const { return snake; }
 
-    NormalFood* getNormal() { return normal.get(); }
-    PoisonFood* getPoison() { return poison.get(); }
-    const std::vector<std::unique_ptr<RottenFood>>& getRottens() const { return rottens; }
+    // ExplosiveFood* getExplosive() { return explosive.get(); }
 
 private:
     bool quit;
-    bool unlock_poison;
 
     Snake snake;
 
-    std::unique_ptr<NormalFood> normal;
-    std::unique_ptr<PoisonFood> poison;
-    std::vector<std::unique_ptr<RottenFood>> rottens;
+    std::vector<std::unique_ptr<Food>> foods;
+    // std::unique_ptr<ExplosiveFood> explosive;
+
+    int maxSnakeLength;
 
     // gestione tempi
     uint64_t last_update;
 
     // helpers
     Cell randomEmptyCell() const;    // ora è metodo privato
+    void updateFoods();
+    void activateLevelFeatures();
+    bool checkMapCollision();
+    void checkLevelProgress();
+    bool checkSnakeSelfCollision();
+    void eat(std::unique_ptr<Food>& food);
     void spawnNormal();
-    void spawnPoison();
-    void spawnRotten(const Cell& from);
-    void despawnExpired();
-    void checkCollisions();
+    void spawnPoisonous();
+    void spawnRotten(const Cell& cell);
+    // void spawnExplosive();
 };

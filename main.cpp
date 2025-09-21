@@ -47,9 +47,12 @@ int main() {
             render.clear();
 
             render.drawSnake(game.getSnake());
-            if (auto* n = game.getNormal()) render.drawFood(*n);
-            if (auto* p = game.getPoison()) render.drawFood(*p);
-            for (auto& r : game.getRottens()) render.drawFood(*r);
+
+            for (auto& food : game.getFoods()) {
+                if (food->isActive()) {
+                    render.drawFood(*food);
+                }
+            }
 
             render.present();
 
