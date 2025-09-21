@@ -87,8 +87,9 @@ void Render::drawSnake(const Snake& snake) {
 void Render::drawFood(const Food& food) {
     switch (food.typeName()) {
         case FoodType::NORMAL: SDL_SetRenderDrawColor(renderer, 255,70,70,255); break;
-        case FoodType::POISON: SDL_SetRenderDrawColor(renderer, 180,0,255,255); break;
+        case FoodType::POISONOUS: SDL_SetRenderDrawColor(renderer, 180,0,255,255); break;
         case FoodType::ROTTEN: SDL_SetRenderDrawColor(renderer, 139,110,70,255); break;
+        // case FoodType::EXPLOSIVE: SDL_SetRenderDrawColor(renderer, 249,182,78,255); break;
     }
     SDL_FRect rect = {
         static_cast<float>(food.position().x * cellW),

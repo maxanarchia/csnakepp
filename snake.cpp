@@ -88,13 +88,6 @@ void Snake::checkStarvation(uint64_t now, uint64_t starvation_interval_ms) {
     }
 }
 
-bool Snake::checkCollision() const {
-    if (body.empty()) return false;
-    Cell headCell = body.front();
-    
-    // Controlla collisione solo con i segmenti successivi al primo
-    for (size_t i = 1; i < body.size(); ++i) {
-        if (body[i] == headCell) return true;
-    }
-    return false;
+void Snake::eat() {
+    lastEatTime = now();
 }

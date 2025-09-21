@@ -26,12 +26,12 @@ public:
 
     void resetEatTimer(uint64_t now) { lastEatTime = now; }
 
-    bool checkCollision() const;           // true se colpisce se stesso
     bool isDead() const { return body.empty(); }
 
     const std::vector<Cell>& bodyCells() const { return body; }
     Cell head() const { return body.front(); }
     int length() const { return static_cast<int>(body.size()); }
+    void eat();
 
 private:
     std::vector<Cell> body;       // posizioni delle celle
